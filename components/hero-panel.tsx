@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { ArrowRight, ShieldCheck, BadgeCheck, Zap } from "lucide-react"
 
 const badges = [
@@ -8,7 +9,7 @@ const badges = [
   { icon: Zap, label: "Schnelle Abwicklung." },
 ]
 
-export function HeroPanel({ started, onStart }: { started: boolean; onStart: () => void }) {
+export function HeroPanel() {
   return (
     <div className="flex flex-col">
       <div className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-gold/40 bg-gold/10 px-3 py-1 text-xs font-medium text-gold">
@@ -37,14 +38,13 @@ export function HeroPanel({ started, onStart }: { started: boolean; onStart: () 
       </div>
 
       {/* Launch button */}
-      <button
-        type="button"
-        onClick={onStart}
+      <Link
+        href="/dashboard"
         className="group mt-5 inline-flex w-full max-w-md items-center justify-center gap-3 rounded-full bg-gold-metallic px-8 py-4 text-base font-extrabold uppercase tracking-wide text-navy shadow-institutional transition-transform hover:-translate-y-0.5 active:translate-y-0"
       >
-        {started ? "Prozess aktiv — Fortschritt ansehen" : "Start Key Onboarding Prozess"}
+        KYC starten
         <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-      </button>
+      </Link>
 
       {/* Security micro-badges */}
       <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">

@@ -14,7 +14,11 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'KYC-WERK — Institutionelle Digital Onboarding Plattform',
+  metadataBase: new URL('https://kyc-werk.example'),
+  title: {
+    default: 'KYC-WERK — Institutionelle Digital Onboarding Plattform',
+    template: '%s | KYC-WERK',
+  },
   description:
     'KYC-WERK ist die institutionelle Digital-Onboarding-Plattform für deutsche Finanzdienstleister. BaFin- und GwG-konforme Identitätsprüfung, KYC und laufende Überwachung.',
   generator: 'v0.app',
