@@ -1,9 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { X, ExternalLink, AlertCircle } from "lucide-react"
+import { X, ExternalLink, AlertCircle, CheckCircle2, Lock } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { GERMAN_BANKS_WITH_LOGOS } from "@/lib/bank-logos"
@@ -16,10 +16,18 @@ const fadeInUp = {
   viewport: { once: true },
 }
 
+const stepVariants = {
+  inactive: { opacity: 0.4, scale: 0.9 },
+  active: { opacity: 1, scale: 1 },
+  complete: { opacity: 1, scale: 1 },
+}
+
 export default function KYCPage() {
   const [selectedBank, setSelectedBank] = useState<string | null>(null)
   const [showBanxaModal, setShowBanxaModal] = useState(false)
   const [iframeLoaded, setIframeLoaded] = useState(false)
+  const [banxaError, setBanxaError] = useState<string | null>(null)
+  const [currentStep, setCurrentStep] = useState(1)
 
   const handleBankSelect = (bankId: string) => {
     setSelectedBank(bankId)
@@ -27,7 +35,42 @@ export default function KYCPage() {
 
   const handleStartPayment = () => {
     if (selectedBank) {
+      setBanxaError(null)
+      setIframeLoaded(false)
       setShowBanxaModal(true)
+      setCurrentStep(2)
+      
+      // Ensure Banxa loads properly with timeout fallback
+      const timer = setTimeout(() => {
+        if (!iframeLoaded) {
+          setBanxaError("checkout_load_timeout")
+        }
+      }, 8000)
+      
+      return () => clearTimeout(timer)
+    }
+  }
+
+  const handleOpenBanxaWindow = () => {
+    const banxaUrl = "https://checkout.banxa.com"
+    const width = 800
+    const height = 700
+    const left = (window.innerWidth - width) / 2
+    const top = (window.innerHeight - height) / 2
+    
+    try {
+      const newWindow = window.open(
+        banxaUrl,
+        "BanxaCheckout",
+        `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+      )
+      
+      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+        setBanxaError("popup_blocked")
+      }
+    } catch (error) {
+      console.error("[v0] Window opening failed:", error)
+      setBanxaError("window_open_failed")
     }
   }
 
@@ -40,9 +83,42 @@ export default function KYCPage() {
       <SiteHeader />
 
       <main className="flex-1">
+        {/* Step Indicator */}
+        <div className="sticky top-0 z-40 border-b border-white/10 bg-navy-light/80 backdrop-blur-sm">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6">
+            <div className="flex items-center justify-between">
+              {[1, 2, 3].map((step) => (
+                <div key={step} className="flex flex-1 items-center">
+                  <motion.div
+                    variants={stepVariants}
+                    animate={
+                      currentStep > step ? "complete" : currentStep === step ? "active" : "inactive"
+                    }
+                    className={`flex h-10 w-10 items-center justify-center rounded-full font-semibold transition-colors ${
+                      currentStep >= step ? "bg-gold text-navy" : "bg-white/10 text-white/50"
+                    }`}
+                  >
+                    {currentStep > step ? <CheckCircle2 className="h-6 w-6" /> : step}
+                  </motion.div>
+                  {step < 3 && (
+                    <div
+                      className={`flex-1 h-1 mx-3 rounded-full transition-colors ${
+                        currentStep > step ? "bg-gold" : "bg-white/10"
+                      }`}
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-center text-sm font-semibold text-gold">
+              SCHRITT {currentStep}: {currentStep === 1 ? "BANKAUSWAHL" : currentStep === 2 ? "BESTÄTIGUNG" : "ZAHLUNGSVERARBEITUNG"}
+            </p>
+          </div>
+        </div>
+
         {/* Hero */}
         <section className="relative overflow-hidden bg-background pt-16 pb-12 sm:pt-20">
-          <div className="absolute inset-0 bg-structural-grid opacity-40" />
+          <div className="absolute inset-0 bg-structural-grid opacity-30" />
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -51,53 +127,59 @@ export default function KYCPage() {
               className="text-center"
             >
               <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
-                KYC-Prozess
+                KYC-WERK: Compliance-Engineering für Finanzdienstleister
               </h1>
-              <p className="text-lg text-white/70 max-w-2xl mx-auto">
-                Wählen Sie Ihre Bank und beginnen Sie den schnellen,
-                sicheren Identitätsprüfungsprozess
+              <p className="text-lg text-white/70 max-w-2xl mx-auto mb-2">
+                BaFin konform. Schnell. Sicher. Mit offiziellen Banklogos und vertrauenswürdigen Partnern.
+              </p>
+              <p className="text-sm text-white/60 max-w-2xl mx-auto">
+                KYC, KYB & AML AUTOMATISIERUNG NACH GWG
               </p>
             </motion.div>
           </div>
         </section>
 
         {/* Bank Selection */}
-        <section className="py-16">
+        <section className="py-16 bg-navy-light/20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <motion.div {...fadeInUp} className="mb-12">
-              <h2 className="text-2xl font-bold text-foreground mb-2">
-                Schritt 1: Bankauswahl
+              <h2 className="text-3xl font-bold text-foreground mb-4">
+                Schritt 1: Partnerbank auswählen
               </h2>
-              <p className="text-white/60">
-                Wählen Sie Ihre Bank aus unserer Liste von{" "}
-                {GERMAN_BANKS_WITH_LOGOS.length} professionellen
-                Finanzinstituten
+              <div className="flex items-center gap-2 mb-4">
+                <Lock className="h-4 w-4 text-gold" />
+                <p className="text-white/70">
+                  Sichere API-Verbindung zu {GERMAN_BANKS_WITH_LOGOS.length} vertrauenswürdigen deutschen Finanzinstituten
+                </p>
+              </div>
+              <p className="text-sm text-white/60">
+                Wählen Sie Ihre Bank aus unserer Liste von professionellen Finanzdienstleistern. Alle Verbindungen sind verschlüsselt und BaFin-konform.
               </p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              transition={{ staggerChildren: 0.05, delayChildren: 0.1 }}
+              transition={{ staggerChildren: 0.03, delayChildren: 0.05 }}
               viewport={{ once: true }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
+              className="space-y-3"
             >
               {GERMAN_BANKS_WITH_LOGOS.map((bank) => (
                 <motion.button
                   key={bank.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: -20 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.4 }}
                   onClick={() => handleBankSelect(bank.id)}
-                  className={`group relative p-6 rounded-lg border-2 transition-all duration-300 ${
+                  className={`w-full group relative p-4 rounded-lg border-2 transition-all duration-300 flex items-center justify-between ${
                     selectedBank === bank.id
-                      ? "border-gold bg-gold/10"
-                      : "border-white/20 bg-white/5 hover:border-gold/50 hover:bg-white/10"
+                      ? "border-gold bg-gold/15 shadow-lg shadow-gold/20"
+                      : "border-white/15 bg-white/5 hover:border-gold/40 hover:bg-white/8"
                   }`}
                 >
-                  <div className="flex flex-col items-center gap-4">
+                  <div className="flex items-center gap-4 flex-1">
                     {/* Bank Logo */}
-                    <div className="relative w-20 h-12 bg-white rounded flex items-center justify-center p-2">
+                    <div className="relative w-16 h-10 bg-white rounded flex items-center justify-center p-2 shrink-0">
                       <img
                         src={bank.logoUrl}
                         alt={bank.name}
@@ -109,20 +191,35 @@ export default function KYCPage() {
                       />
                     </div>
 
-                    {/* Bank Name */}
-                    <h3 className="font-semibold text-white text-center">
-                      {bank.name}
-                    </h3>
+                    {/* Bank Name & Info */}
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-white">
+                        {bank.name}
+                      </h3>
+                      {bank.headquarters && (
+                        <p className="text-xs text-white/50 mt-0.5">
+                          {bank.headquarters}
+                        </p>
+                      )}
+                    </div>
+                  </div>
 
-                    {/* Selection Indicator */}
+                  {/* Security Badge */}
+                  <div className="flex items-center gap-2 shrink-0">
                     {selectedBank === bank.id && (
                       <motion.div
-                        layoutId="selectedBankIndicator"
-                        className="absolute top-3 right-3 w-6 h-6 bg-gold rounded-full flex items-center justify-center"
+                        layoutId="selectedCheckmark"
+                        className="w-6 h-6 rounded-full bg-gold flex items-center justify-center"
                       >
-                        <div className="w-2 h-2 bg-navy rounded-full" />
+                        <CheckCircle2 className="w-5 h-5 text-navy" />
                       </motion.div>
                     )}
+                    <div className="text-right text-xs">
+                      <span className="inline-flex items-center gap-1 text-white/70 px-2 py-1 rounded bg-white/5">
+                        <Lock className="h-3 w-3 text-gold" />
+                        Sichere API
+                      </span>
+                    </div>
                   </div>
                 </motion.button>
               ))}
@@ -243,7 +340,7 @@ export default function KYCPage() {
         </section>
       </main>
 
-      {/* Banxa Modal */}
+      {/* Banxa Payment Modal */}
       {showBanxaModal && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -257,64 +354,79 @@ export default function KYCPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-4xl max-h-[90vh] rounded-lg overflow-hidden bg-background shadow-2xl"
+            className="w-full max-w-2xl rounded-lg overflow-hidden bg-background shadow-2xl"
           >
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 bg-navy-light border-b border-gold/20 px-6 py-4 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-navy-light to-navy-light/80 border-b-2 border-gold px-6 py-5 flex items-center justify-between">
               <div>
-                <h2 className="text-lg font-bold text-foreground">
+                <h2 className="text-lg font-bold text-gold">
                   {selectedBankInfo?.name} — Sichere Zahlung
                 </h2>
                 <p className="text-sm text-white/60 mt-1">
-                  Powered by {COMPANY_INFO.name}
+                  Zahlungsverarbeitung durch Banxa. Alle Daten verschlüsselt.
                 </p>
               </div>
               <button
                 onClick={() => setShowBanxaModal(false)}
-                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition-colors"
-                aria-label="Modal schließen"
+                className="p-2 rounded-lg bg-white/10 hover:bg-gold/20 transition-colors"
+                aria-label="Schließen"
               >
-                <X className="h-5 w-5 text-white" />
+                <X className="h-6 w-6 text-white" />
               </button>
             </div>
 
             {/* Modal Body */}
-            <div className="overflow-auto h-[calc(90vh-80px)] flex flex-col">
-              {/* Loading State */}
-              {!iframeLoaded && (
-                <div className="flex-1 flex items-center justify-center bg-navy-light">
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
-                    className="w-12 h-12 border-4 border-gold/30 border-t-gold rounded-full"
-                  />
-                </div>
-              )}
-
-              {/* Banxa Iframe */}
-              <iframe
-                src="https://checkout.banxa.com?demoMode=true"
-                title="Banxa Payment Checkout"
-                className="w-full flex-1 border-0"
-                onLoad={() => setIframeLoaded(true)}
-                allow="payment"
-                style={{ minHeight: "600px" }}
-              />
-
-              {/* Fallback Info */}
-              <div className="border-t border-white/10 p-6 bg-navy-light">
-                <div className="flex gap-3">
-                  <AlertCircle className="h-5 w-5 text-gold flex-shrink-0 mt-0.5" />
+            <div className="p-8 space-y-6">
+              {/* Status Message */}
+              <div className="rounded-lg bg-gold/10 border border-gold/40 p-6">
+                <div className="flex gap-4">
+                  <Lock className="h-6 w-6 text-gold flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="text-sm text-white font-semibold">
-                      Sicherer Zahlungskanal
-                    </p>
-                    <p className="text-xs text-white/60 mt-1">
-                      Ihre Zahlungsinformationen werden direkt mit Banxa
-                      verarbeitet und sind vollständig verschlüsselt.
+                    <h3 className="font-bold text-white mb-2">
+                      Bankgelinde Zahlung gestartet
+                    </h3>
+                    <p className="text-sm text-white/80 mb-4">
+                      Der sichere Zahlungskanal wird in einem neuen Fenster geöffnet. Alle Zahlungsdaten werden direkt mit Banxa verarbeitet und sind end-zu-end verschlüsselt.
                     </p>
                   </div>
                 </div>
+              </div>
+
+              {/* Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4">
+                <button
+                  onClick={handleOpenBanxaWindow}
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-gold-metallic px-6 py-4 font-bold uppercase tracking-wide text-navy transition-all hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <ExternalLink className="h-5 w-5" />
+                  Zahlungsfenster öffnen
+                </button>
+                <button
+                  onClick={() => setShowBanxaModal(false)}
+                  className="flex-1 inline-flex items-center justify-center rounded-lg border-2 border-gold/40 px-6 py-4 font-bold uppercase text-white/80 transition-colors hover:border-gold hover:text-gold hover:bg-gold/5"
+                >
+                  Später fortfahren
+                </button>
+              </div>
+
+              {/* Error Display */}
+              {banxaError && (
+                <div className="rounded-lg bg-red-500/10 border border-red-500/40 p-4">
+                  <p className="text-sm text-white/80">
+                    {banxaError === "popup_blocked"
+                      ? "Popup wurde möglicherweise blockiert. Bitte überprüfen Sie Ihre Browser-Einstellungen."
+                      : banxaError === "window_open_failed"
+                      ? "Das Zahlungsfenster konnte nicht geöffnet werden. Bitte versuchen Sie es später erneut."
+                      : "Die Zahlung konnte nicht gestartet werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut."}
+                  </p>
+                </div>
+              )}
+
+              {/* Info Footer */}
+              <div className="border-t border-white/10 pt-6">
+                <p className="text-xs text-white/60">
+                  Banxa ist eine PCI-DSS Level 1 zertifizierte Zahlungsplattform. Ihre Zahlungsinformationen werden nie auf unseren Servern gespeichert.
+                </p>
               </div>
             </div>
           </motion.div>

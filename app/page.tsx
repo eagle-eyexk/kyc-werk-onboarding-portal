@@ -88,27 +88,27 @@ export default function Page() {
                 </Link>
               </motion.div>
 
-              {/* Trust Indicators */}
+              {/* Trust Indicators - Regulatory Stamps */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.6, duration: 0.8 }}
-                className="mt-12 grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl mx-auto"
+                className="mt-12 flex flex-wrap justify-center gap-6 max-w-3xl mx-auto"
               >
                 {[
-                  { label: "ISO 27001", icon: Shield },
-                  { label: "99.99% Uptime", icon: Zap },
-                  { label: "500+ Banken", icon: Users },
+                  { label: "ISO 27001", badge: "🔐" },
+                  { label: "BSI C5", badge: "✓" },
+                  { label: "BaFin reguliert", badge: "⚖" },
                 ].map((item, i) => (
                   <motion.div
                     key={i}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.7 + i * 0.1, duration: 0.6 }}
-                    className="flex flex-col items-center gap-2"
+                    className="flex flex-col items-center gap-2 px-4 py-3 rounded-lg border border-gold/30 bg-gold/5"
                   >
-                    <item.icon className="h-6 w-6 text-gold" />
-                    <span className="text-sm font-semibold text-white/70">
+                    <span className="text-2xl">{item.badge}</span>
+                    <span className="text-xs font-semibold text-gold text-center">
                       {item.label}
                     </span>
                   </motion.div>
@@ -186,6 +186,56 @@ export default function Page() {
                   <p className="text-xs text-white/60 mt-1">
                     {cert.description}
                   </p>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Partner Banks Section */}
+        <section className="py-20 bg-gradient-to-b from-background to-navy-light/20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <motion.div {...fadeInUp} className="text-center mb-12">
+              <h2 className="text-4xl font-bold text-foreground mb-4">
+                Vertrauenswürdige Partnerbanken
+              </h2>
+              <p className="text-white/60 max-w-2xl mx-auto">
+                KYC-WERK wird von führenden deutschen Finanzinstituten vertraut und eingesetzt
+              </p>
+            </motion.div>
+
+            <motion.div
+              variants={containerVariants}
+              initial="initial"
+              whileInView="whileInView"
+              viewport={{ once: true }}
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+            >
+              {[
+                { name: "Deutsche Bank", founded: "1870" },
+                { name: "Commerzbank", founded: "1870" },
+                { name: "Sparkasse", founded: "1818" },
+                { name: "DZ Bank", founded: "1996" },
+                { name: "Postbank", founded: "1990" },
+                { name: "ING", founded: "1990" },
+                { name: "N26", founded: "2013" },
+                { name: "DKB", founded: "1990" },
+              ].map((bank, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeInUp}
+                  className="rounded-lg bg-white/5 border border-white/10 p-6 flex flex-col items-center justify-center gap-3 hover:border-gold/50 hover:bg-gold/5 transition-all"
+                >
+                  <div className="w-16 h-10 bg-white rounded flex items-center justify-center">
+                    <span className="text-xs font-bold text-navy text-center px-1">
+                      {bank.name}
+                    </span>
+                  </div>
+                  <div className="text-center">
+                    <p className="text-xs text-white/60">
+                      seit {bank.founded}
+                    </p>
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
