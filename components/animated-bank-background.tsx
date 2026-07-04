@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Shield, Lock, CheckCircle2, TrendingUp, Building2, Globe } from "lucide-react"
+import { ANIMATED_BANK_LOGOS } from "@/lib/bank-logos-data"
 
 const BankSecurityIcons = [
   { Icon: Shield, label: "Security", color: "text-yellow-600" },
@@ -19,6 +20,21 @@ const floatingVariants = {
     opacity: [0.6, 0.9, 0.6],
     transition: {
       duration: 4 + custom * 0.5,
+      repeat: Infinity,
+      ease: "easeInOut",
+    },
+  }),
+}
+
+const bankLogoVariants = {
+  initial: { y: 0, x: 0, opacity: 0.5, rotate: 0 },
+  animate: (custom: number) => ({
+    y: [-40, 40, -40],
+    x: [-20, 20, -20],
+    opacity: [0.5, 0.8, 0.5],
+    rotate: [0, 360, 0],
+    transition: {
+      duration: 6 + custom * 0.7,
       repeat: Infinity,
       ease: "easeInOut",
     },
@@ -43,6 +59,36 @@ export function AnimatedBankBackground() {
         }}
       />
 
+      {/* Floating bank logos - random selection */}
+      <div className="absolute inset-0">
+        {ANIMATED_BANK_LOGOS.slice(0, 5).map((bank, i) => {
+          const xPositions = ["8%", "42%", "75%", "18%", "62%"]
+          const yPositions = ["22%", "65%", "18%", "78%", "40%"]
+
+          return (
+            <motion.div
+              key={`bank-${i}`}
+              custom={i}
+              variants={bankLogoVariants}
+              initial="initial"
+              animate="animate"
+              className="absolute w-20 h-20 rounded-full bg-gradient-to-br from-amber-100/20 to-amber-200/10 backdrop-blur-sm border border-amber-300/25 flex flex-col items-center justify-center shadow-lg"
+              style={{
+                left: xPositions[i],
+                top: yPositions[i],
+              }}
+            >
+              <div className={`text-xs font-bold text-white opacity-80 ${bank.color}`}>
+                {bank.initials}
+              </div>
+              <p className="text-xs text-white/60 font-semibold text-center leading-tight px-1 mt-1">
+                {bank.name.split(" ")[0]}
+              </p>
+            </motion.div>
+          )
+        })}
+      </div>
+
       {/* Floating bank security icons */}
       <div className="absolute inset-0">
         {BankSecurityIcons.map((item, i) => {
@@ -51,7 +97,7 @@ export function AnimatedBankBackground() {
 
           return (
             <motion.div
-              key={i}
+              key={`icon-${i}`}
               custom={i}
               variants={floatingVariants}
               initial="initial"

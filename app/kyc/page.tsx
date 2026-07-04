@@ -33,45 +33,17 @@ export default function KYCPage() {
     setSelectedBank(bankId)
   }
 
-  const handleStartPayment = () => {
+  const handleStartKYC = () => {
     if (selectedBank) {
       setBanxaError(null)
       setIframeLoaded(false)
       setShowBanxaModal(true)
       setCurrentStep(2)
-      
-      // Ensure Banxa loads properly with timeout fallback
-      const timer = setTimeout(() => {
-        if (!iframeLoaded) {
-          setBanxaError("checkout_load_timeout")
-        }
-      }, 8000)
-      
-      return () => clearTimeout(timer)
     }
   }
 
-  const handleOpenBanxaWindow = () => {
-    const banxaUrl = "https://checkout.banxa.com"
-    const width = 800
-    const height = 700
-    const left = (window.innerWidth - width) / 2
-    const top = (window.innerHeight - height) / 2
-    
-    try {
-      const newWindow = window.open(
-        banxaUrl,
-        "BanxaCheckout",
-        `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
-      )
-      
-      if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-        setBanxaError("popup_blocked")
-      }
-    } catch (error) {
-      console.error("[v0] Window opening failed:", error)
-      setBanxaError("window_open_failed")
-    }
+  const handleIframeLoad = () => {
+    setIframeLoaded(true)
   }
 
   const selectedBankInfo = GERMAN_BANKS_WITH_LOGOS.find(
@@ -283,10 +255,10 @@ export default function KYCPage() {
                 transition={{ duration: 0.6 }}
               >
                 <button
-                  onClick={handleStartPayment}
+                  onClick={handleStartKYC}
                   className="inline-flex items-center justify-center gap-3 rounded-full bg-gold-metallic px-10 py-4 text-lg font-extrabold uppercase tracking-wide text-navy shadow-institutional transition-all hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
                 >
-                  Zur Zahlungsseite fortfahren
+                  KYC Starten
                   <ExternalLink className="h-5 w-5" />
                 </button>
               </motion.div>
@@ -340,7 +312,7 @@ export default function KYCPage() {
         </section>
       </main>
 
-      {/* Banxa Payment Modal */}
+      {/* KYC Checkout Modal with Embedded Banxa */}
       {showBanxaModal && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -354,16 +326,16 @@ export default function KYCPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.3 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-lg overflow-hidden bg-background shadow-2xl"
+            className="w-full max-w-4xl h-[90vh] rounded-lg overflow-hidden bg-background shadow-2xl flex flex-col"
           >
             {/* Modal Header */}
-            <div className="bg-gradient-to-r from-navy-light to-navy-light/80 border-b-2 border-gold px-6 py-5 flex items-center justify-between">
+            <div className="bg-gradient-to-r from-navy-light to-navy-light/80 border-b-2 border-gold px-6 py-5 flex items-center justify-between shrink-0">
               <div>
                 <h2 className="text-lg font-bold text-gold">
-                  {selectedBankInfo?.name} — Sichere Zahlung
+                  {selectedBankInfo?.name} — KYC-Verifikation
                 </h2>
                 <p className="text-sm text-white/60 mt-1">
-                  Zahlungsverarbeitung durch Banxa. Alle Daten verschlüsselt.
+                  Sichere Verarbeitung durch Banxa. Alle Daten verschlüsselt und vertraulich.
                 </p>
               </div>
               <button
@@ -375,57 +347,33 @@ export default function KYCPage() {
               </button>
             </div>
 
-            {/* Modal Body */}
-            <div className="p-8 space-y-6">
-              {/* Status Message */}
-              <div className="rounded-lg bg-gold/10 border border-gold/40 p-6">
-                <div className="flex gap-4">
-                  <Lock className="h-6 w-6 text-gold flex-shrink-0 mt-0.5" />
-                  <div>
-                    <h3 className="font-bold text-white mb-2">
-                      Bankgelinde Zahlung gestartet
-                    </h3>
-                    <p className="text-sm text-white/80 mb-4">
-                      Der sichere Zahlungskanal wird in einem neuen Fenster geöffnet. Alle Zahlungsdaten werden direkt mit Banxa verarbeitet und sind end-zu-end verschlüsselt.
-                    </p>
-                  </div>
-                </div>
+            {/* Loading State */}
+            {!iframeLoaded && (
+              <div className="flex-1 flex items-center justify-center bg-navy-light/30">
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ repeat: Infinity, duration: 2, ease: "linear" }}
+                  className="w-12 h-12 border-4 border-gold/30 border-t-gold rounded-full"
+                />
               </div>
+            )}
 
-              {/* Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button
-                  onClick={handleOpenBanxaWindow}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-lg bg-gold-metallic px-6 py-4 font-bold uppercase tracking-wide text-navy transition-all hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <ExternalLink className="h-5 w-5" />
-                  Zahlungsfenster öffnen
-                </button>
-                <button
-                  onClick={() => setShowBanxaModal(false)}
-                  className="flex-1 inline-flex items-center justify-center rounded-lg border-2 border-gold/40 px-6 py-4 font-bold uppercase text-white/80 transition-colors hover:border-gold hover:text-gold hover:bg-gold/5"
-                >
-                  Später fortfahren
-                </button>
-              </div>
+            {/* Banxa Iframe - Embedded directly in modal */}
+            <iframe
+              src="https://checkout.banxa.com"
+              title="KYC Checkout - Banxa"
+              className={`flex-1 border-0 transition-opacity ${iframeLoaded ? "opacity-100" : "opacity-0 absolute"}`}
+              onLoad={handleIframeLoad}
+              allow="payment"
+              sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-top-navigation"
+            />
 
-              {/* Error Display */}
-              {banxaError && (
-                <div className="rounded-lg bg-red-500/10 border border-red-500/40 p-4">
-                  <p className="text-sm text-white/80">
-                    {banxaError === "popup_blocked"
-                      ? "Popup wurde möglicherweise blockiert. Bitte überprüfen Sie Ihre Browser-Einstellungen."
-                      : banxaError === "window_open_failed"
-                      ? "Das Zahlungsfenster konnte nicht geöffnet werden. Bitte versuchen Sie es später erneut."
-                      : "Die Zahlung konnte nicht gestartet werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut."}
-                  </p>
-                </div>
-              )}
-
-              {/* Info Footer */}
-              <div className="border-t border-white/10 pt-6">
-                <p className="text-xs text-white/60">
-                  Banxa ist eine PCI-DSS Level 1 zertifizierte Zahlungsplattform. Ihre Zahlungsinformationen werden nie auf unseren Servern gespeichert.
+            {/* Security Footer */}
+            <div className="border-t border-white/10 bg-navy-light/50 px-6 py-4 shrink-0">
+              <div className="flex items-center gap-3">
+                <Lock className="h-4 w-4 text-gold flex-shrink-0" />
+                <p className="text-xs text-white/70">
+                  PCI-DSS Level 1 zertifiziert. Ihre Daten werden nie auf unseren Servern gespeichert.
                 </p>
               </div>
             </div>
