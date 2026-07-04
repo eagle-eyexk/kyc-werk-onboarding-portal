@@ -1,3 +1,5 @@
+"use client"
+
 import Link from "next/link"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { MarketingLayout } from "@/components/marketing/marketing-layout"
@@ -5,47 +7,58 @@ import { PageHero } from "@/components/marketing/page-hero"
 import {
   SectionBand,
   SectionHeading,
-  FeatureGrid,
+  FeatureGridWithNames,
   ProcessSteps,
   StatStrip,
-  type Feature,
 } from "@/components/marketing/sections"
 import { FaqSection, type FaqItem } from "@/components/marketing/faq-section"
 import { CtaSection } from "@/components/marketing/cta-section"
 import { JsonLd } from "@/components/json-ld"
 import { solutionLinks, SITE } from "@/lib/site-config"
 
-export type SolutionData = {
+export function SolutionPage({
+  slug,
+  eyebrow,
+  title,
+  heroDescription,
+  introHeading,
+  introParagraphs,
+  introChecklist,
+  features,
+  processSteps,
+  stats,
+  faqItems,
+}: {
   slug: string
   eyebrow: string
   title: string
   heroDescription: string
-  intro: { heading: string; paragraphs: string[]; checklist: string[] }
-  features: Feature[]
-  process: { title: string; body: string }[]
+  introHeading: string
+  introParagraphs: string[]
+  introChecklist: string[]
+  features: { iconName: string; title: string; body: string }[]
+  processSteps: { title: string; body: string }[]
   stats: { value: string; label: string }[]
-  faq: FaqItem[]
-}
-
-export function SolutionPage({ data }: { data: SolutionData }) {
-  const related = solutionLinks.filter((l) => !l.href.endsWith(data.slug))
+  faqItems: FaqItem[]
+}) {
+  const related = solutionLinks.filter((l) => !l.href.endsWith(slug))
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
     "@type": "Service",
-    name: data.title,
+    name: title,
     provider: { "@type": "Organization", name: SITE.legalName, url: SITE.url },
     areaServed: "DE",
-    description: data.heroDescription,
+    description: heroDescription,
     serviceType: "Compliance & KYC",
   }
 
   return (
-    <MarketingLayout breadcrumbs={[{ label: "Lösungen", href: "/#loesungen" }, { label: data.eyebrow, href: `/solutions/${data.slug}` }]}>
-      <PageHero eyebrow={data.eyebrow} title={data.title} description={data.heroDescription}>
+    <MarketingLayout breadcrumbs={[{ label: "Lösungen", href: "/#loesungen" }, { label: eyebrow, href: `/solutions/${slug}` }]}>
+      <PageHero eyebrow={eyebrow} title={title} description={heroDescription}>
         <div className="flex flex-col gap-3 sm:flex-row">
           <Link
-            href="/dashboard"
+            href="/kyc"
             className="group inline-flex items-center justify-center gap-2 rounded-full bg-gold-metallic px-7 py-3 text-sm font-extrabold uppercase tracking-wide text-navy shadow-institutional transition-transform hover:-translate-y-0.5"
           >
             KYC starten
@@ -64,9 +77,9 @@ export function SolutionPage({ data }: { data: SolutionData }) {
       <SectionBand>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:items-center">
           <div>
-            <SectionHeading title={data.intro.heading} />
+            <SectionHeading title={introHeading} />
             <div className="mt-5 space-y-4">
-              {data.intro.paragraphs.map((p, i) => (
+              {introParagraphs.map((p, i) => (
                 <p key={i} className="text-base leading-relaxed text-white/65">
                   {p}
                 </p>
@@ -74,7 +87,7 @@ export function SolutionPage({ data }: { data: SolutionData }) {
             </div>
           </div>
           <ul className="space-y-4 rounded-xl border border-gold/25 bg-navy-light/50 p-8">
-            {data.intro.checklist.map((c) => (
+            {introChecklist.map((c) => (
               <li key={c} className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold" aria-hidden="true" />
                 <span className="text-sm leading-relaxed text-white/80">{c}</span>
@@ -82,7 +95,7 @@ export function SolutionPage({ data }: { data: SolutionData }) {
             ))}
           </ul>
         </div>
-        <StatStrip stats={data.stats} />
+        <StatStrip stats={stats} />
       </SectionBand>
 
       {/* Features */}
@@ -92,7 +105,7 @@ export function SolutionPage({ data }: { data: SolutionData }) {
           title="Funktionen für regulierte Institute"
           description="Modular aufgebaut und über eine dokumentierte REST-API in Ihre Kernbankensysteme integrierbar."
         />
-        <FeatureGrid features={data.features} />
+        <FeatureGridWithNames features={features} />
       </SectionBand>
 
       {/* Process */}
@@ -102,7 +115,7 @@ export function SolutionPage({ data }: { data: SolutionData }) {
           title="In vier Phasen zur Freigabe"
           description="Ein standardisierter, prüfungssicher dokumentierter Prozess vom ersten Kontakt bis zur laufenden Überwachung."
         />
-        <ProcessSteps steps={data.process} />
+        <ProcessSteps steps={processSteps} />
       </SectionBand>
 
       {/* Related solutions */}
@@ -128,7 +141,7 @@ export function SolutionPage({ data }: { data: SolutionData }) {
         </div>
       </SectionBand>
 
-      <FaqSection items={data.faq} />
+      <FaqSection items={faqItems} />
       <CtaSection />
       <JsonLd data={serviceJsonLd} />
     </MarketingLayout>

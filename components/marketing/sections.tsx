@@ -88,6 +88,71 @@ export function FeatureGrid({ features, columns = 3 }: { features: Feature[]; co
   )
 }
 
+// Icon name to component mapping for serializable feature lists
+import * as Icons from "lucide-react"
+
+const iconMap: Record<string, LucideIcon> = {
+  Radar: Icons.Radar,
+  Activity: Icons.Activity,
+  Bell: Icons.Bell,
+  SlidersHorizontal: Icons.SlidersHorizontal,
+  BarChart3: Icons.BarChart3,
+  AlertTriangle: Icons.AlertTriangle,
+  ShieldAlert: Icons.ShieldAlert,
+  FileBarChart: Icons.FileBarChart,
+  Lock: Icons.Lock,
+  CheckCircle2: Icons.CheckCircle2,
+  DollarSign: Icons.DollarSign,
+  Users: Icons.Users,
+  ScanFace: Icons.ScanFace,
+  Video: Icons.Video,
+  Fingerprint: Icons.Fingerprint,
+  FileCheck2: Icons.FileCheck2,
+  Globe2: Icons.Globe2,
+  ShieldCheck: Icons.ShieldCheck,
+  Building2: Icons.Building2,
+  Network: Icons.Network,
+  GaugeCircle: Icons.GaugeCircle,
+  Workflow: Icons.Workflow,
+  FileSearch: Icons.FileSearch,
+  Shield: Icons.Shield,
+  TrendingUp: Icons.TrendingUp,
+  Zap: Icons.Zap,
+}
+
+export type FeatureWithNames = { iconName: string; title: string; body: string }
+
+export function FeatureGridWithNames({ features, columns = 3 }: { features: FeatureWithNames[]; columns?: 2 | 3 }) {
+  return (
+    <div
+      className={cn(
+        "mt-12 grid grid-cols-1 gap-6",
+        columns === 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2",
+      )}
+    >
+      {features.map((f, i) => {
+        const IconComponent = iconMap[f.iconName]
+        return (
+          <motion.article
+            key={f.title}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
+            className="group flex flex-col rounded-xl border border-border bg-card p-6 shadow-institutional transition-transform hover:-translate-y-1"
+          >
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-navy text-gold">
+              {IconComponent && <IconComponent className="h-5 w-5" aria-hidden="true" />}
+            </span>
+            <h3 className="mt-5 text-base font-bold text-card-foreground">{f.title}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{f.body}</p>
+          </motion.article>
+        )
+      })}
+    </div>
+  )
+}
+
 /* Numbered process list, e.g. onboarding phases */
 export function ProcessSteps({ steps }: { steps: { title: string; body: string }[] }) {
   return (
