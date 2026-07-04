@@ -1,16 +1,25 @@
 "use client"
 
+import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
+import Image from "next/image"
 import { Shield, Lock, CheckCircle2, TrendingUp, Building2, Globe } from "lucide-react"
 import { ANIMATED_BANK_LOGOS } from "@/lib/bank-logos-data"
 
+const BANKING_IMAGES = [
+  "/banking-bg-1.png",
+  "/banking-bg-2.png",
+  "/banking-bg-3.png",
+  "/banking-bg-4.png",
+]
+
 const BankSecurityIcons = [
-  { Icon: Shield, label: "Security", color: "text-yellow-600" },
-  { Icon: Lock, label: "Encryption", color: "text-yellow-500" },
-  { Icon: CheckCircle2, label: "Verified", color: "text-yellow-400" },
-  { Icon: TrendingUp, label: "Growth", color: "text-yellow-600" },
-  { Icon: Building2, label: "Banking", color: "text-yellow-500" },
-  { Icon: Globe, label: "Global", color: "text-yellow-400" },
+  { Icon: Shield, label: "Security", color: "text-blue-400" },
+  { Icon: Lock, label: "Encryption", color: "text-blue-300" },
+  { Icon: CheckCircle2, label: "Verified", color: "text-blue-200" },
+  { Icon: TrendingUp, label: "Growth", color: "text-blue-400" },
+  { Icon: Building2, label: "Banking", color: "text-blue-300" },
+  { Icon: Globe, label: "Global", color: "text-blue-200" },
 ]
 
 const floatingVariants = {
@@ -42,18 +51,48 @@ const bankLogoVariants = {
 }
 
 export function AnimatedBankBackground() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0)
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % BANKING_IMAGES.length)
+    }, 6000) // Change image every 6 seconds
+    return () => clearInterval(interval)
+  }, [])
+
   return (
     <div className="absolute inset-0 overflow-hidden bg-gradient-to-br from-background via-background to-navy-light/20 pointer-events-none">
+      {/* Rotating Banking Images Background */}
+      <div className="absolute inset-0 opacity-15">
+        {BANKING_IMAGES.map((image, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: currentImageIndex === i ? 1 : 0 }}
+            transition={{ duration: 1, ease: "easeInOut" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={image}
+              alt="Banking background"
+              fill
+              className="object-cover"
+              priority={i === 0}
+            />
+          </motion.div>
+        ))}
+      </div>
+
       {/* Animated diagonal lines background */}
       <motion.div
-        className="absolute inset-0 opacity-25"
+        className="absolute inset-0 opacity-20"
         initial={{ backgroundPosition: "0% 0%" }}
         animate={{ backgroundPosition: ["0% 0%", "-100% 100%", "0% 0%"] }}
         transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         style={{
           backgroundImage: `
-            linear-gradient(45deg, rgba(168, 153, 104, 0.08) 1px, transparent 1px),
-            linear-gradient(-45deg, rgba(168, 153, 104, 0.06) 1px, transparent 1px)
+            linear-gradient(45deg, rgba(111, 163, 200, 0.08) 1px, transparent 1px),
+            linear-gradient(-45deg, rgba(111, 163, 200, 0.06) 1px, transparent 1px)
           `,
           backgroundSize: "60px 60px, 80px 80px",
         }}

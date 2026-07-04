@@ -360,8 +360,8 @@ export default function KYCPage() {
 
             {/* Banxa Iframe - Embedded directly in modal */}
             <iframe
-              src="https://checkout.banxa.com"
-              title="KYC Checkout - Banxa"
+              src="https://checkout.banxa.com/verification"
+              title="KYC Verification - Banxa"
               className={`flex-1 border-0 transition-opacity ${iframeLoaded ? "opacity-100" : "opacity-0 absolute"}`}
               onLoad={handleIframeLoad}
               allow="payment"

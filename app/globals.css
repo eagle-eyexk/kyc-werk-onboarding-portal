@@ -56,38 +56,38 @@
 
 :root {
   color-scheme: light;
-  /* Soft sage green canvas - modern banking aesthetic */
-  --background: #0a1f1f;
-  --foreground: #f0f5f3;
+  /* Royal blue soft canvas - premium banking aesthetic */
+  --background: #0a1628;
+  --foreground: #f5f3f0;
   /* Warm cream card modules */
   --card: #faf8f5;
-  --card-foreground: #1a3a38;
+  --card-foreground: #1a2a45;
   --popover: #faf8f5;
-  --popover-foreground: #1a3a38;
-  --primary: #1a3a38;
+  --popover-foreground: #1a2a45;
+  --primary: #1a2a45;
   --primary-foreground: #faf8f5;
-  --secondary: #1a453f;
-  --secondary-foreground: #f0f5f3;
-  --muted: #f0f5f3;
-  --muted-foreground: #5a7a76;
-  --accent: #8fb3a8;
-  --accent-foreground: #0a1f1f;
+  --secondary: #1e3557;
+  --secondary-foreground: #f5f3f0;
+  --muted: #f5f3f0;
+  --muted-foreground: #5a6a85;
+  --accent: #6fa3c8;
+  --accent-foreground: #0a1628;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e8f0ed;
-  --input: #e8f0ed;
-  --ring: #8fb3a8;
-  --chart-1: #8fb3a8;
-  --chart-2: #1a3a38;
-  --chart-3: #1a453f;
-  --chart-4: #7a9a96;
-  --chart-5: #4a8575;
+  --border: #e8e4e0;
+  --input: #e8e4e0;
+  --ring: #6fa3c8;
+  --chart-1: #6fa3c8;
+  --chart-2: #1a2a45;
+  --chart-3: #1e3557;
+  --chart-4: #5a8ab5;
+  --chart-5: #4a7a95;
   --radius: 0.5rem;
-  /* Custom brand tokens - sage green & cream */
-  --gold: #a89968;
-  --gold-foreground: #0a1f1f;
-  --gold-muted: #c4b599;
-  --navy: #0a1f1f;
-  --navy-light: #1a3a38;
+  /* Custom brand tokens - royal blue & cream */
+  --gold: #9fa8c8;
+  --gold-foreground: #0a1628;
+  --gold-muted: #c0cfe5;
+  --navy: #0a1628;
+  --navy-light: #1a2a45;
   --success: #4a8575;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -224,29 +224,29 @@
 }
 
 @layer utilities {
-  /* Soft sage green premium gradient for launch actions */
+  /* Royal blue soft premium gradient for launch actions */
   .bg-gold-metallic {
     background-image: linear-gradient(
       100deg,
-      #8b9563 0%,
-      #a89968 22%,
-      #c4b599 42%,
-      #8fb3a8 60%,
-      #7a9a96 82%,
-      #a89968 100%
+      #5a8ab5 0%,
+      #6fa3c8 22%,
+      #9fa8c8 42%,
+      #7a98b8 60%,
+      #6a8aae 82%,
+      #6fa3c8 100%
     );
   }
   .text-gold-metallic {
-    background-image: linear-gradient(100deg, #7a9a96 0%, #c4b599 45%, #8b9563 100%);
+    background-image: linear-gradient(100deg, #5a8ab5 0%, #9fa8c8 45%, #6fa3c8 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  /* Soft structural grid with sage green tones */
+  /* Soft structural grid with royal blue tones */
   .bg-structural-grid {
     background-image:
-      linear-gradient(rgba(139, 179, 168, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(139, 179, 168, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(111, 163, 200, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(111, 163, 200, 0.05) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .shadow-institutional {
