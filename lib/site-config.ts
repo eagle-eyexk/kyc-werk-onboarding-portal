@@ -33,6 +33,7 @@ export const solutionLinks: NavLink[] = [
 ]
 
 export const primaryNav: NavLink[] = [
+  { label: "Partner", href: "/partners" },
   { label: "Konformität", href: "/konformitat" },
   { label: "Sektoren", href: "/sektoren" },
   { label: "Über uns", href: "/about" },
@@ -47,6 +48,7 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
     title: "Unternehmen",
     links: [
+      { label: "Partner", href: "/partners" },
       { label: "Über uns", href: "/about" },
       { label: "Konformität", href: "/konformitat" },
       { label: "Sektoren", href: "/sektoren" },

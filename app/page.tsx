@@ -2,9 +2,10 @@
 
 import Link from "next/link"
 import { motion } from "framer-motion"
-import { Zap, Award, Shield, Users } from "lucide-react"
+import { Zap, Award, Shield } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
+import { AnimatedBankBackground } from "@/components/animated-bank-background"
 import { COMPANY_INFO, SECURITY_FEATURES, COMPLIANCE_FEATURES } from "@/lib/company-info"
 
 const fadeInUp = {
@@ -29,7 +30,8 @@ export default function Page() {
       <main className="flex-1">
         {/* Hero Section */}
         <section className="relative overflow-hidden bg-background pt-20 pb-32 sm:pt-28 sm:pb-40">
-          <div className="absolute inset-0 bg-structural-grid opacity-40" />
+          <AnimatedBankBackground />
+          <div className="absolute inset-0 bg-structural-grid opacity-20" />
 
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <motion.div

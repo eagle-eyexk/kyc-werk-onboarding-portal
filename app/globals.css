@@ -56,39 +56,39 @@
 
 :root {
   color-scheme: light;
-  /* Deep institutional navy canvas */
-  --background: #0f1e36;
-  --foreground: #eef2f8;
-  /* Stark white card modules */
-  --card: #ffffff;
-  --card-foreground: #0f1e36;
-  --popover: #ffffff;
-  --popover-foreground: #0f1e36;
-  --primary: #0f1e36;
-  --primary-foreground: #ffffff;
-  --secondary: #16294a;
-  --secondary-foreground: #eef2f8;
-  --muted: #f2f4f8;
-  --muted-foreground: #5b6b85;
-  --accent: #c5a880;
-  --accent-foreground: #0f1e36;
+  /* Soft sage green canvas - modern banking aesthetic */
+  --background: #0a1f1f;
+  --foreground: #f0f5f3;
+  /* Warm cream card modules */
+  --card: #faf8f5;
+  --card-foreground: #1a3a38;
+  --popover: #faf8f5;
+  --popover-foreground: #1a3a38;
+  --primary: #1a3a38;
+  --primary-foreground: #faf8f5;
+  --secondary: #1a453f;
+  --secondary-foreground: #f0f5f3;
+  --muted: #f0f5f3;
+  --muted-foreground: #5a7a76;
+  --accent: #8fb3a8;
+  --accent-foreground: #0a1f1f;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e2e6ee;
-  --input: #e2e6ee;
-  --ring: #c5a880;
-  --chart-1: #c5a880;
-  --chart-2: #0f1e36;
-  --chart-3: #16294a;
-  --chart-4: #8a94a8;
-  --chart-5: #2e7d5b;
+  --border: #e8f0ed;
+  --input: #e8f0ed;
+  --ring: #8fb3a8;
+  --chart-1: #8fb3a8;
+  --chart-2: #1a3a38;
+  --chart-3: #1a453f;
+  --chart-4: #7a9a96;
+  --chart-5: #4a8575;
   --radius: 0.5rem;
-  /* Custom brand tokens */
-  --gold: #c5a880;
-  --gold-foreground: #0f1e36;
-  --gold-muted: #d8c4a4;
-  --navy: #0f1e36;
-  --navy-light: #16294a;
-  --success: #2e7d5b;
+  /* Custom brand tokens - sage green & cream */
+  --gold: #a89968;
+  --gold-foreground: #0a1f1f;
+  --gold-muted: #c4b599;
+  --navy: #0a1f1f;
+  --navy-light: #1a3a38;
+  --success: #4a8575;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -183,35 +183,123 @@
   }
 }
 
+@keyframes drift-line-left {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes drift-line-right {
+  0%, 100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(40px);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float-slower {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+    opacity: 0.5;
+  }
+  50% {
+    transform: translateY(-30px) rotate(-8deg);
+    opacity: 0.7;
+  }
+}
+
 @layer utilities {
-  /* Premium metallic gold gradient finish for launch actions */
+  /* Soft sage green premium gradient for launch actions */
   .bg-gold-metallic {
     background-image: linear-gradient(
       100deg,
-      #b1905f 0%,
-      #d8c093 22%,
-      #f0e2c2 42%,
-      #c5a880 60%,
-      #a8875a 82%,
-      #cbb086 100%
+      #8b9563 0%,
+      #a89968 22%,
+      #c4b599 42%,
+      #8fb3a8 60%,
+      #7a9a96 82%,
+      #a89968 100%
     );
   }
   .text-gold-metallic {
-    background-image: linear-gradient(100deg, #a8875a 0%, #e6d3a8 45%, #b1905f 100%);
+    background-image: linear-gradient(100deg, #7a9a96 0%, #c4b599 45%, #8b9563 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  /* Subtle structural grid divider texture for the navy canvas */
+  /* Soft structural grid with sage green tones */
   .bg-structural-grid {
     background-image:
-      linear-gradient(rgba(197, 168, 128, 0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(197, 168, 128, 0.06) 1px, transparent 1px);
+      linear-gradient(rgba(139, 179, 168, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(139, 179, 168, 0.05) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .shadow-institutional {
     box-shadow:
-      0 1px 2px rgba(15, 30, 54, 0.24),
-      0 12px 32px -8px rgba(15, 30, 54, 0.45);
+      0 1px 2px rgba(10, 31, 31, 0.16),
+      0 12px 32px -8px rgba(10, 31, 31, 0.32);
+  }
+  
+  /* Animated floating lines background */
+  .animate-drift-lines {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .animate-drift-lines::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+      linear-gradient(45deg, rgba(139, 179, 168, 0.1) 1px, transparent 1px),
+      linear-gradient(-45deg, rgba(139, 179, 168, 0.08) 1px, transparent 1px);
+    background-size: 60px 60px, 80px 80px;
+    animation: drift-line-left 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  /* Floating bank security icons */
+  .animate-float-bank {
+    animation: float-slow 4s ease-in-out infinite;
+  }
+  
+  .animate-float-bank-slow {
+    animation: float-slower 6s ease-in-out infinite;
+  }
+  
+  /* Staggered animations */
+  .animate-float-bank-1 {
+    animation: float-slow 4s ease-in-out infinite;
+  }
+  
+  .animate-float-bank-2 {
+    animation: float-slow 4.5s ease-in-out infinite 0.3s;
+  }
+  
+  .animate-float-bank-3 {
+    animation: float-slow 5s ease-in-out infinite 0.6s;
+  }
+  
+  .animate-float-bank-4 {
+    animation: float-slower 5.5s ease-in-out infinite 0.9s;
   }
 }
