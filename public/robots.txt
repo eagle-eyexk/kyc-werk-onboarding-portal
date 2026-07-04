@@ -1,0 +1,40 @@
+# KYC-WERK Robots.txt - Search Engine Directives
+
+# All robots
+User-agent: *
+Allow: /
+
+# Explicitly allow crawlers
+Allow: /solutions/
+Allow: /konformitat
+Allow: /sektoren
+Allow: /about
+Allow: /karriere
+Allow: /contact
+Allow: /impressum
+Allow: /privacy-policy
+Allow: /dashboard
+Allow: /payment
+Allow: /success
+
+# Disallow private pages
+Disallow: /api/
+Disallow: /admin/
+Disallow: /.env
+Disallow: /node_modules/
+
+# Crawl delay (in seconds) - be respectful of server resources
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://kyc-werk.example/sitemap.xml
+
+# Google Bot - specific rules
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0
+
+# Bing Bot - specific rules
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1

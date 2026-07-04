@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Linkedin, Youtube, Mail, ArrowRight, Cookie, Check } from "lucide-react"
+import { Mail, ArrowRight, Cookie, Check } from "lucide-react"
 import { KwLogo } from "@/components/kw-logo"
 import { footerColumns } from "@/lib/site-config"
 
@@ -108,22 +108,22 @@ export function SiteFooter() {
             </Link>
             <div className="flex items-center gap-3">
               <a
-                href="https://www.linkedin.com"
+                href="https://www.linkedin.com/company/kyc-werk"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
                 className="text-white/55 transition-colors hover:text-gold"
               >
-                <Linkedin className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="https://www.youtube.com"
+                href="https://www.youtube.com/@kyc-werk"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube"
                 className="text-white/55 transition-colors hover:text-gold"
               >
-                <Youtube className="h-4 w-4" />
+                <Check className="h-4 w-4" />
               </a>
               <Link href="/contact" aria-label="E-Mail / Kontakt" className="text-white/55 transition-colors hover:text-gold">
                 <Mail className="h-4 w-4" />

@@ -36,3 +36,16 @@ export function buildMetadata({
     robots: { index: true, follow: true },
   }
 }
+
+// Alias for convenience
+export const seoMetadata = ({
+  title,
+  description,
+  slug,
+  keywords,
+}: {
+  title: string
+  description: string
+  slug: string
+  keywords?: string[]
+}): Metadata => buildMetadata({ title, description, path: slug, keywords })

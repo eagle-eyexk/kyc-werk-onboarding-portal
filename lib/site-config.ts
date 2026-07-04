@@ -33,10 +33,10 @@ export const solutionLinks: NavLink[] = [
 ]
 
 export const primaryNav: NavLink[] = [
-  { label: "Konformität", href: "/compliance" },
-  { label: "Sektoren", href: "/sectors" },
+  { label: "Konformität", href: "/konformitat" },
+  { label: "Sektoren", href: "/sektoren" },
   { label: "Über uns", href: "/about" },
-  { label: "Karriere", href: "/careers" },
+  { label: "Karriere", href: "/karriere" },
 ]
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
@@ -48,9 +48,9 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     title: "Unternehmen",
     links: [
       { label: "Über uns", href: "/about" },
-      { label: "Konformität", href: "/compliance" },
-      { label: "Sektoren", href: "/sectors" },
-      { label: "Karriere", href: "/careers" },
+      { label: "Konformität", href: "/konformitat" },
+      { label: "Sektoren", href: "/sektoren" },
+      { label: "Karriere", href: "/karriere" },
     ],
   },
   {
