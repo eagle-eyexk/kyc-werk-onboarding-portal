@@ -5,8 +5,9 @@ import { motion } from "framer-motion"
 import { Zap, Award, Shield } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
-import { AnimatedBankBackground } from "@/components/animated-bank-background"
+import { HomepageSlideshowBackground } from "@/components/homepage-slideshow-background"
 import { COMPANY_INFO, SECURITY_FEATURES, COMPLIANCE_FEATURES } from "@/lib/company-info"
+import { GERMAN_BANKS_WITH_LOGOS } from "@/lib/bank-logos"
 
 const fadeInUp = {
   initial: { opacity: 0, y: 20 },
@@ -24,13 +25,13 @@ const containerVariants = {
 
 export default function Page() {
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="relative flex min-h-screen flex-col">
+      <HomepageSlideshowBackground />
       <SiteHeader />
 
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-background pt-20 pb-32 sm:pt-28 sm:pb-40">
-          <AnimatedBankBackground />
+        <section className="relative overflow-hidden pt-20 pb-32 sm:pt-28 sm:pb-40">
           <div className="absolute inset-0 bg-structural-grid opacity-20" />
 
           <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -117,6 +118,30 @@ export default function Page() {
                 ))}
               </motion.div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Bank Logo Strip */}
+        <section className="border-y border-white/10 bg-navy-light/40 py-10">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <p className="mb-8 text-center text-xs font-semibold uppercase tracking-[0.2em] text-white/50">
+              Im Einsatz bei führenden deutschen Finanzinstituten
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              {GERMAN_BANKS_WITH_LOGOS.map((bank) => (
+                <div
+                  key={bank.id}
+                  className="flex h-14 w-32 items-center justify-center rounded-md bg-white p-3"
+                >
+                  <img
+                    src={bank.logoUrl || "/placeholder.svg"}
+                    alt={`${bank.name} Logo`}
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -211,32 +236,27 @@ export default function Page() {
               initial="initial"
               whileInView="whileInView"
               viewport={{ once: true }}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"
+              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
             >
-              {[
-                { name: "Deutsche Bank", founded: "1870" },
-                { name: "Commerzbank", founded: "1870" },
-                { name: "Sparkasse", founded: "1818" },
-                { name: "DZ Bank", founded: "1996" },
-                { name: "Postbank", founded: "1990" },
-                { name: "ING", founded: "1990" },
-                { name: "N26", founded: "2013" },
-                { name: "DKB", founded: "1990" },
-              ].map((bank, i) => (
+              {GERMAN_BANKS_WITH_LOGOS.map((bank, i) => (
                 <motion.div
-                  key={i}
+                  key={bank.id}
                   variants={fadeInUp}
                   className="rounded-lg bg-white/5 border border-white/10 p-6 flex flex-col items-center justify-center gap-3 hover:border-gold/50 hover:bg-gold/5 transition-all"
                 >
-                  <div className="w-16 h-10 bg-white rounded flex items-center justify-center">
-                    <span className="text-xs font-bold text-navy text-center px-1">
-                      {bank.name}
-                    </span>
+                  <div className="flex h-16 w-full items-center justify-center rounded bg-white p-3">
+                    <img
+                      src={bank.logoUrl || "/placeholder.svg"}
+                      alt={`${bank.name} Logo`}
+                      className="h-full w-full object-contain"
+                      loading="lazy"
+                    />
                   </div>
                   <div className="text-center">
-                    <p className="text-xs text-white/60">
-                      seit {bank.founded}
-                    </p>
+                    <p className="text-xs font-semibold text-white">{bank.name}</p>
+                    {bank.established && (
+                      <p className="text-xs text-white/50">seit {bank.established}</p>
+                    )}
                   </div>
                 </motion.div>
               ))}

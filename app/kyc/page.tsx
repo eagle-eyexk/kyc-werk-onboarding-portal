@@ -169,9 +169,9 @@ export default function KYCPage() {
                     {/* Bank Logo */}
                     <div className="relative w-16 h-10 bg-white rounded flex items-center justify-center p-2 shrink-0">
                       <img
-                        src={bank.logoUrl}
+                        src={bank.logoUrl || "/placeholder.svg"}
                         alt={bank.name}
-                        className="max-w-full max-h-full object-contain"
+                        className="h-full w-full object-contain"
                         onError={(e) => {
                           // Fallback if image fails to load
                           ;(e.target as HTMLElement).textContent = bank.name
@@ -426,11 +426,22 @@ export default function KYCPage() {
 
             {/* Security Footer */}
             <div className="border-t border-white/10 bg-navy-light/50 px-6 py-4 shrink-0">
-              <div className="flex items-center gap-3">
-                <Lock className="h-4 w-4 text-gold flex-shrink-0" />
-                <p className="text-xs text-white/70">
-                  PCI-DSS Level 1 zertifiziert. Ihre Daten werden nie auf unseren Servern gespeichert.
-                </p>
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3">
+                  <Lock className="h-4 w-4 text-gold flex-shrink-0" />
+                  <p className="text-xs text-white/70">
+                    PCI-DSS Level 1 zertifiziert. Ihre Daten werden nie auf unseren Servern gespeichert.
+                  </p>
+                </div>
+                <a
+                  href="https://checkout.banxa.com/verification"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-gold/40 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-gold transition-colors hover:bg-gold/10"
+                >
+                  Verifizierung extern öffnen
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
               </div>
             </div>
           </motion.div>
