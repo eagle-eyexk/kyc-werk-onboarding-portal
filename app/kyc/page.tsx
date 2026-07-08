@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 import { motion } from "framer-motion"
 import Image from "next/image"
-import { X, ExternalLink, AlertCircle, CheckCircle2, Lock } from "lucide-react"
+import { X, ExternalLink, CheckCircle2, Lock, ShieldCheck, FileCheck, Landmark, Fingerprint } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { GERMAN_BANKS_WITH_LOGOS } from "@/lib/bank-logos"
@@ -82,8 +82,8 @@ export default function KYCPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-center text-sm font-semibold text-gold">
-              SCHRITT {currentStep}: {currentStep === 1 ? "BANKAUSWAHL" : currentStep === 2 ? "BESTÄTIGUNG" : "ZAHLUNGSVERARBEITUNG"}
+            <p className="mt-3 text-center text-sm font-semibold uppercase tracking-[0.2em] text-gold">
+              Verfahrensschritt {currentStep} · {currentStep === 1 ? "Institutswahl" : currentStep === 2 ? "Legitimationsprüfung" : "Verifizierung"}
             </p>
           </div>
         </div>
@@ -98,14 +98,22 @@ export default function KYCPage() {
               transition={{ duration: 0.8 }}
               className="text-center"
             >
-              <h1 className="text-4xl sm:text-5xl font-bold text-foreground mb-4">
-                KYC-WERK: Compliance-Engineering für Finanzdienstleister
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-gold/30 bg-gold/10 px-4 py-1.5">
+                <ShieldCheck className="h-4 w-4 text-gold" />
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                  Nach § 10 GwG · BaFin-konforme Legitimationsprüfung
+                </span>
+              </div>
+              <h1 className="text-balance text-4xl sm:text-5xl font-bold text-foreground mb-4">
+                Institutionelle Identitätsverifizierung für den deutschen Bankensektor
               </h1>
-              <p className="text-lg text-white/70 max-w-2xl mx-auto mb-2">
-                BaFin konform. Schnell. Sicher. Mit offiziellen Banklogos und vertrauenswürdigen Partnern.
+              <p className="text-pretty text-lg text-white/75 max-w-3xl mx-auto mb-3 leading-relaxed">
+                KYC-WERK realisiert die geldwäscherechtliche Sorgfaltspflicht für regulierte
+                Finanzinstitute — revisionssicher, nachvollziehbar und im Einklang mit den Anforderungen
+                der Bundesanstalt für Finanzdienstleistungsaufsicht.
               </p>
-              <p className="text-sm text-white/60 max-w-2xl mx-auto">
-                KYC, KYB & AML AUTOMATISIERUNG NACH GWG
+              <p className="text-sm uppercase tracking-[0.15em] text-white/55 max-w-2xl mx-auto">
+                KYC · KYB · AML — Automatisiertes Compliance-Engineering nach GwG
               </p>
             </motion.div>
           </div>
@@ -115,17 +123,25 @@ export default function KYCPage() {
         <section className="py-16 bg-navy-light/20">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <motion.div {...fadeInUp} className="mb-12">
-              <h2 className="text-3xl font-bold text-foreground mb-4">
-                Schritt 1: Partnerbank auswählen
+              <div className="mb-3 flex items-center gap-2">
+                <Landmark className="h-5 w-5 text-gold" />
+                <span className="text-xs font-semibold uppercase tracking-[0.18em] text-gold">
+                  Verfahrensschritt 1
+                </span>
+              </div>
+              <h2 className="text-balance text-3xl font-bold text-foreground mb-4">
+                Kontoführendes Institut bestimmen
               </h2>
               <div className="flex items-center gap-2 mb-4">
                 <Lock className="h-4 w-4 text-gold" />
-                <p className="text-white/70">
-                  Sichere API-Verbindung zu {GERMAN_BANKS_WITH_LOGOS.length} vertrauenswürdigen deutschen Finanzinstituten
+                <p className="text-white/75">
+                  Verschlüsselte Schnittstellenanbindung an {GERMAN_BANKS_WITH_LOGOS.length} zugelassene deutsche Kreditinstitute
                 </p>
               </div>
-              <p className="text-sm text-white/60">
-                Wählen Sie Ihre Bank aus unserer Liste von professionellen Finanzdienstleistern. Alle Verbindungen sind verschlüsselt und BaFin-konform.
+              <p className="text-pretty text-sm text-white/60 leading-relaxed max-w-2xl">
+                Bestimmen Sie das Institut, über das Ihre Legitimationsprüfung erfolgt. Sämtliche
+                Datenübertragungen erfolgen Ende-zu-Ende-verschlüsselt und entsprechen den aufsichtsrechtlichen
+                Vorgaben der BaFin sowie den Standards des Geldwäschegesetzes.
               </p>
             </motion.div>
 
@@ -189,7 +205,7 @@ export default function KYCPage() {
                     <div className="text-right text-xs">
                       <span className="inline-flex items-center gap-1 text-white/70 px-2 py-1 rounded bg-white/5">
                         <Lock className="h-3 w-3 text-gold" />
-                        Sichere API
+                        Verschlüsselte Anbindung
                       </span>
                     </div>
                   </div>
@@ -209,19 +225,22 @@ export default function KYCPage() {
                 transition={{ duration: 0.6 }}
                 className="rounded-lg bg-gradient-to-r from-gold/10 to-gold/5 border border-gold/40 p-8"
               >
-                <h3 className="text-xl font-bold text-gold mb-4">
-                  Ausgewählte Bank
-                </h3>
+                <div className="mb-4 flex items-center gap-2">
+                  <FileCheck className="h-5 w-5 text-gold" />
+                  <h3 className="text-xl font-bold text-gold">
+                    Gewähltes Kreditinstitut
+                  </h3>
+                </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                   <div>
-                    <p className="text-sm text-white/60 mb-1">Bank</p>
+                    <p className="text-xs uppercase tracking-wider text-white/50 mb-1">Institut</p>
                     <p className="font-semibold text-white">
                       {selectedBankInfo.name}
                     </p>
                   </div>
                   {selectedBankInfo.headquarters && (
                     <div>
-                      <p className="text-sm text-white/60 mb-1">Sitz</p>
+                      <p className="text-xs uppercase tracking-wider text-white/50 mb-1">Hauptsitz</p>
                       <p className="font-semibold text-white">
                         {selectedBankInfo.headquarters}
                       </p>
@@ -229,15 +248,18 @@ export default function KYCPage() {
                   )}
                   {selectedBankInfo.established && (
                     <div>
-                      <p className="text-sm text-white/60 mb-1">Gegründet</p>
+                      <p className="text-xs uppercase tracking-wider text-white/50 mb-1">Gründungsjahr</p>
                       <p className="font-semibold text-white">
                         {selectedBankInfo.established}
                       </p>
                     </div>
                   )}
                   <div>
-                    <p className="text-sm text-white/60 mb-1">Status</p>
-                    <p className="font-semibold text-gold">Verifiziert</p>
+                    <p className="text-xs uppercase tracking-wider text-white/50 mb-1">Prüfstatus</p>
+                    <p className="inline-flex items-center gap-1 font-semibold text-gold">
+                      <CheckCircle2 className="h-4 w-4" />
+                      Legitimiert
+                    </p>
                   </div>
                 </div>
               </motion.div>
@@ -258,9 +280,13 @@ export default function KYCPage() {
                   onClick={handleStartKYC}
                   className="inline-flex items-center justify-center gap-3 rounded-full bg-gold-metallic px-10 py-4 text-lg font-extrabold uppercase tracking-wide text-navy shadow-institutional transition-all hover:-translate-y-1 hover:shadow-lg active:translate-y-0"
                 >
-                  KYC Starten
-                  <ExternalLink className="h-5 w-5" />
+                  <Fingerprint className="h-5 w-5" />
+                  Legitimationsprüfung einleiten
                 </button>
+                <p className="mt-4 text-xs text-white/50 max-w-md mx-auto leading-relaxed">
+                  Mit Einleitung der Prüfung bestätigen Sie die Verarbeitung Ihrer Legitimationsdaten
+                  gemäß den geldwäscherechtlichen Bestimmungen.
+                </p>
               </motion.div>
             </div>
           </section>
@@ -269,9 +295,12 @@ export default function KYCPage() {
         {/* Trust Section */}
         <section className="py-16 bg-navy-light/30">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <motion.div {...fadeInUp} className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-foreground mb-4">
-                Sicherheit & Vertrauen
+            <motion.div {...fadeInUp} className="text-center mb-10">
+              <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+                Regulatorische Absicherung
+              </span>
+              <h2 className="text-balance text-2xl font-bold text-foreground mt-3">
+                Aufsichtskonformität und Datenintegrität
               </h2>
             </motion.div>
 
@@ -284,16 +313,19 @@ export default function KYCPage() {
             >
               {[
                 {
-                  title: "Ende-zu-Ende verschlüsselt",
-                  desc: "AES-256 Verschlüsselung für alle Daten",
+                  icon: Lock,
+                  title: "AES-256-Verschlüsselung",
+                  desc: "Durchgängige Ende-zu-Ende-Verschlüsselung sämtlicher Legitimationsdaten nach BSI-Grundschutz.",
                 },
                 {
-                  title: "ISO 27001 zertifiziert",
-                  desc: "Internationaler Sicherheitsstandard",
+                  icon: ShieldCheck,
+                  title: "ISO/IEC 27001-zertifiziert",
+                  desc: "Zertifiziertes Informationssicherheits-Managementsystem nach internationalem Standard.",
                 },
                 {
-                  title: "BaFin reguliert",
-                  desc: "Vollständig reguliert und überwacht",
+                  icon: Landmark,
+                  title: "BaFin-beaufsichtigt",
+                  desc: "Verfahren im Einklang mit dem Geldwäschegesetz und der Aufsicht der BaFin.",
                 },
               ].map((item, i) => (
                 <motion.div
@@ -301,11 +333,30 @@ export default function KYCPage() {
                   initial={{ opacity: 0, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}
-                  className="rounded-lg bg-white/5 border border-white/10 p-6"
+                  className="rounded-lg bg-white/5 border border-white/10 p-6 transition-colors hover:border-gold/30"
                 >
-                  <h3 className="font-bold text-gold mb-2">{item.title}</h3>
-                  <p className="text-sm text-white/60">{item.desc}</p>
+                  <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-gold/10 border border-gold/20">
+                    <item.icon className="h-5 w-5 text-gold" />
+                  </div>
+                  <h3 className="font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-sm text-white/60 leading-relaxed">{item.desc}</p>
                 </motion.div>
+              ))}
+            </motion.div>
+
+            {/* Certification seals row */}
+            <motion.div
+              {...fadeInUp}
+              className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 border-t border-white/10 pt-8"
+            >
+              {["§ 10 GwG", "ISO 27001", "BSI C5", "eIDAS", "DSGVO Art. 32"].map((seal) => (
+                <span
+                  key={seal}
+                  className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-white/50"
+                >
+                  <CheckCircle2 className="h-4 w-4 text-gold" />
+                  {seal}
+                </span>
               ))}
             </motion.div>
           </div>
@@ -330,13 +381,18 @@ export default function KYCPage() {
           >
             {/* Modal Header */}
             <div className="bg-gradient-to-r from-navy-light to-navy-light/80 border-b-2 border-gold px-6 py-5 flex items-center justify-between shrink-0">
-              <div>
-                <h2 className="text-lg font-bold text-gold">
-                  {selectedBankInfo?.name} — KYC-Verifikation
-                </h2>
-                <p className="text-sm text-white/60 mt-1">
-                  Sichere Verarbeitung durch Banxa. Alle Daten verschlüsselt und vertraulich.
-                </p>
+              <div className="flex items-center gap-3">
+                <div className="hidden sm:flex h-10 w-10 items-center justify-center rounded-lg bg-gold/15 border border-gold/30">
+                  <Fingerprint className="h-5 w-5 text-gold" />
+                </div>
+                <div>
+                  <h2 className="text-lg font-bold text-gold">
+                    {selectedBankInfo?.name} — Legitimationsprüfung
+                  </h2>
+                  <p className="text-sm text-white/60 mt-1">
+                    Verifizierung über den zertifizierten Partner Banxa. Sämtliche Daten Ende-zu-Ende-verschlüsselt.
+                  </p>
+                </div>
               </div>
               <button
                 onClick={() => setShowBanxaModal(false)}
@@ -358,14 +414,15 @@ export default function KYCPage() {
               </div>
             )}
 
-            {/* Banxa Iframe - Embedded directly in modal */}
+            {/* Banxa Verification Iframe - Embedded directly in modal */}
             <iframe
               src="https://checkout.banxa.com/verification"
-              title="KYC Verification - Banxa"
+              title="KYC Legitimationsprüfung — Banxa"
               className="flex-1 w-full h-full border-0"
               onLoad={handleIframeLoad}
-              allow="payment"
-                          />
+              allow="payment; camera; microphone"
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
 
             {/* Security Footer */}
             <div className="border-t border-white/10 bg-navy-light/50 px-6 py-4 shrink-0">
