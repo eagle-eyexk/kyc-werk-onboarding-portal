@@ -56,38 +56,38 @@
 
 :root {
   color-scheme: light;
-  /* Royal blue soft canvas - premium banking aesthetic */
-  --background: #0a1628;
-  --foreground: #f5f3f0;
-  /* Warm cream card modules */
-  --card: #faf8f5;
-  --card-foreground: #1a2a45;
-  --popover: #faf8f5;
-  --popover-foreground: #1a2a45;
-  --primary: #1a2a45;
-  --primary-foreground: #faf8f5;
-  --secondary: #1e3557;
-  --secondary-foreground: #f5f3f0;
-  --muted: #f5f3f0;
-  --muted-foreground: #5a6a85;
-  --accent: #6fa3c8;
-  --accent-foreground: #0a1628;
+  /* Deep emerald canvas - institutional German private-banking aesthetic */
+  --background: #071c17;
+  --foreground: #f4f1e9;
+  /* Warm ivory card modules */
+  --card: #f7f4ec;
+  --card-foreground: #0c2620;
+  --popover: #f7f4ec;
+  --popover-foreground: #0c2620;
+  --primary: #0c2620;
+  --primary-foreground: #f7f4ec;
+  --secondary: #103428;
+  --secondary-foreground: #f4f1e9;
+  --muted: #f4f1e9;
+  --muted-foreground: #5e6f66;
+  --accent: #c9a961;
+  --accent-foreground: #071c17;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: #e8e4e0;
-  --input: #e8e4e0;
-  --ring: #6fa3c8;
-  --chart-1: #6fa3c8;
-  --chart-2: #1a2a45;
-  --chart-3: #1e3557;
-  --chart-4: #5a8ab5;
-  --chart-5: #4a7a95;
+  --border: #e6e1d5;
+  --input: #e6e1d5;
+  --ring: #c9a961;
+  --chart-1: #c9a961;
+  --chart-2: #0c2620;
+  --chart-3: #103428;
+  --chart-4: #4a7c68;
+  --chart-5: #8aa596;
   --radius: 0.5rem;
-  /* Custom brand tokens - royal blue & cream */
-  --gold: #9fa8c8;
-  --gold-foreground: #0a1628;
-  --gold-muted: #c0cfe5;
-  --navy: #0a1628;
-  --navy-light: #1a2a45;
+  /* Custom brand tokens - champagne gold & emerald */
+  --gold: #c9a961;
+  --gold-foreground: #071c17;
+  --gold-muted: #ddc794;
+  --navy: #071c17;
+  --navy-light: #0c2620;
   --success: #4a8575;
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
@@ -224,29 +224,29 @@
 }
 
 @layer utilities {
-  /* Royal blue soft premium gradient for launch actions */
+  /* Champagne gold premium metallic gradient for launch actions */
   .bg-gold-metallic {
     background-image: linear-gradient(
       100deg,
-      #5a8ab5 0%,
-      #6fa3c8 22%,
-      #9fa8c8 42%,
-      #7a98b8 60%,
-      #6a8aae 82%,
-      #6fa3c8 100%
+      #a8863f 0%,
+      #c9a961 22%,
+      #edd9a3 42%,
+      #c9a961 60%,
+      #b0913f 82%,
+      #ddc794 100%
     );
   }
   .text-gold-metallic {
-    background-image: linear-gradient(100deg, #5a8ab5 0%, #9fa8c8 45%, #6fa3c8 100%);
+    background-image: linear-gradient(100deg, #a8863f 0%, #edd9a3 45%, #c9a961 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  /* Soft structural grid with royal blue tones */
+  /* Soft structural grid with emerald-gold tones */
   .bg-structural-grid {
     background-image:
-      linear-gradient(rgba(111, 163, 200, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(111, 163, 200, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(201, 169, 97, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201, 169, 97, 0.06) 1px, transparent 1px);
     background-size: 44px 44px;
   }
   .shadow-institutional {
